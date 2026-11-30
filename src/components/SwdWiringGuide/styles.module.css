@@ -1,0 +1,432 @@
+.root {
+  margin: 1rem 0 1.4rem;
+  border: 1px solid rgba(46, 133, 85, 0.22);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f7fcf9 0%, #ffffff 100%);
+  box-shadow: 0 10px 28px rgba(15, 39, 66, 0.06);
+  overflow: hidden;
+}
+
+:global([data-theme='dark']) .root {
+  border-color: rgba(37, 194, 160, 0.26);
+  background: linear-gradient(180deg, #13211b 0%, #0f1915 100%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+}
+
+/* Header bar */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.78rem 1.05rem;
+  border-bottom: 1px solid rgba(46, 133, 85, 0.14);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+:global([data-theme='dark']) .header {
+  border-bottom-color: rgba(37, 194, 160, 0.18);
+  background: rgba(19, 33, 27, 0.9);
+}
+
+.headerTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.modePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--ifm-color-primary);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+:global([data-theme='dark']) .modePill {
+  background: #25c2a0;
+  color: #081c16;
+}
+
+.headerTitle {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ifm-heading-color);
+}
+
+.stickerToggle {
+  appearance: none;
+  border: 1px solid rgba(46, 133, 85, 0.3);
+  border-radius: 999px;
+  padding: 0.34rem 0.82rem;
+  background: #ffffff;
+  color: var(--ifm-color-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.stickerToggle:hover,
+.stickerToggleActive {
+  background: rgba(46, 133, 85, 0.1);
+  border-color: var(--ifm-color-primary);
+}
+
+.stickerToggle:focus-visible,
+.wireCard:focus-visible,
+.ctrlBtn:focus-visible {
+  outline: 2.5px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+:global([data-theme='dark']) .stickerToggle {
+  background: rgba(14, 24, 20, 0.85);
+  color: #4fddbf;
+  border-color: rgba(79, 221, 191, 0.32);
+}
+
+/* Main 2-column hardware stage */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: stretch;
+  padding: 0.95rem 1.05rem 0.75rem;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(15, 39, 66, 0.1);
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+:global([data-theme='dark']) .panel {
+  border-color: rgba(148, 163, 184, 0.18);
+  background: #15231d;
+}
+
+.panelHead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid rgba(15, 39, 66, 0.08);
+  background: rgba(242, 249, 246, 0.78);
+}
+
+:global([data-theme='dark']) .panelHead {
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+  background: rgba(22, 37, 31, 0.86);
+}
+
+.panelTitle {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ifm-heading-color);
+  line-height: 1.3;
+}
+
+.panelSub {
+  font-size: 0.75rem;
+  color: var(--ifm-color-emphasis-600);
+  line-height: 1.38;
+}
+
+.svgWrap {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+  background: radial-gradient(circle at 50% 50%, #f5f9fe 0%, #edf4f9 100%);
+}
+
+:global([data-theme='dark']) .svgWrap {
+  background: radial-gradient(circle at 50% 50%, #1c2e28 0%, #13201b 100%);
+}
+
+.wiringSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.interactivePin {
+  cursor: pointer;
+  transition: opacity 0.18s ease;
+}
+
+/* Horizontal interactive wire strip */
+.wireStrip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0 1.05rem 0.9rem;
+}
+
+.wireGridSwd {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.wireColHint {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.wireCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.58rem 0.72rem;
+  border: 1.5px solid var(--ifm-color-emphasis-200);
+  border-left: 4px solid var(--wire-color, #0284c7);
+  border-radius: 10px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, opacity 0.16s ease;
+}
+
+:global([data-theme='dark']) .wireCard {
+  background: #15231d;
+  border-color: rgba(148, 163, 184, 0.22);
+  border-left-color: var(--wire-color, #38bdf8);
+}
+
+.wireCard:hover {
+  border-color: var(--wire-color, #0284c7);
+  box-shadow: 0 6px 14px rgba(15, 39, 66, 0.08);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wireCard {
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, opacity 0.16s ease;
+  }
+
+  .wireCard:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.wireCardActive {
+  border-color: var(--wire-color, #0284c7);
+  background: var(--wire-bg, rgba(2, 132, 199, 0.08));
+  box-shadow: 0 6px 16px rgba(15, 39, 66, 0.11);
+}
+
+:global([data-theme='dark']) .wireCardActive {
+  background: rgba(37, 194, 160, 0.14);
+}
+
+.wireCardDim {
+  opacity: 0.36;
+}
+
+.wireCardTop {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.numBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 999px;
+  background: var(--wire-color, #0284c7);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+  font-family: ui-monospace, Consolas, sans-serif;
+}
+
+.wireSignal {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--wire-color, #0284c7);
+  line-height: 1.2;
+}
+
+.wireMap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ifm-heading-color);
+  font-family: ui-monospace, Consolas, 'Microsoft YaHei', sans-serif;
+}
+
+.wireArrow {
+  color: var(--wire-color, #0284c7);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Guided step footer */
+.guideBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.78rem 1.05rem;
+  border-top: 1px solid rgba(46, 133, 85, 0.14);
+  background: rgba(242, 249, 246, 0.85);
+}
+
+:global([data-theme='dark']) .guideBar {
+  border-top-color: rgba(37, 194, 160, 0.18);
+  background: rgba(19, 33, 27, 0.88);
+}
+
+.guideCopy {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  flex: 1 1 20rem;
+}
+
+.guideStepBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.48rem;
+  height: 1.48rem;
+  padding: 0 0.38rem;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  font-family: ui-monospace, Consolas, sans-serif;
+}
+
+.guideText {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ifm-heading-color);
+  font-weight: 600;
+}
+
+.guideControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.ctrlBtn {
+  appearance: none;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  padding: 0.36rem 0.74rem;
+  background: #ffffff;
+  color: var(--ifm-heading-color);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.ctrlBtn:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.ctrlBtnPrimary {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-primary);
+  color: #ffffff;
+}
+
+.ctrlBtnPrimary:hover {
+  color: #ffffff;
+  background: var(--ifm-color-primary-dark);
+}
+
+:global([data-theme='dark']) .ctrlBtn {
+  background: #15231d;
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+:global([data-theme='dark']) .ctrlBtnPrimary {
+  background: #25c2a0;
+  border-color: #25c2a0;
+  color: #081c16;
+}
+
+/* Back sticker drawer */
+.stickerDrawer {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 0.9rem 1.05rem;
+  border-top: 1px dashed rgba(46, 133, 85, 0.26);
+  background: #ffffff;
+}
+
+:global([data-theme='dark']) .stickerDrawer {
+  background: #111d18;
+  border-top-color: rgba(37, 194, 160, 0.26);
+}
+
+.stickerImg {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 39, 66, 0.12);
+}
+
+.stickerNotes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.stickerNotes strong {
+  color: var(--ifm-heading-color);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+
+  .wireGridSwd {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .stickerDrawer {
+    grid-template-columns: 1fr;
+  }
+}

@@ -4,6 +4,7 @@ description: 完成 DshanPI USBToolBox 与 DShanMCU-F407 核心板 SWD 接口接
 ---
 
 import CoreboardSwdMap from '@site/src/components/KitExplorer/CoreboardSwdMap';
+import SwdWiringGuide from '@site/src/components/SwdWiringGuide';
 
 # SWD 调试烧录硬件连接
 
@@ -32,17 +33,17 @@ DshanMCU-F407 核心板左侧的接口分布、串口跳线帽与复位按键如
 
 ## 连接 DshanPI USBToolBox
 
-DshanPI USBToolBox 不同批次的丝印可能标为 GPIO4 / GPIO7、IO4 / IO7 或引脚号 P13 / P18，接线以信号名为准：
+对照下方 3D 引脚定位图逐根插线（点右下角 **「下一根 →」** 可逐根高亮跟着插，不同批次丝印可能标为 `GPIO4 / GPIO7`、`IO4 / IO7` 或 `P13 / P18`，接线均以信号名为准）：
 
-| 调试器 2×10 扩展口 | 丝印别名 | 核心板 SWD 座子 | STM32F407 引脚 | 作用 |
+<SwdWiringGuide />
+
+| 调试器 2×10 扩展口 | 丝印别名 | 核心板 SWD 座子（从上往下） | STM32F407 引脚 | 作用 |
 | --- | --- | --- | --- | --- |
-| P13 | GPIO4 / IO4 / TCK | CLK | PA14 | 调试时钟 |
-| P18 | GPIO7 / IO7 / TMS | DIO | PA13 | 双向数据 |
-| P19 或 P20 | GND | GND | GND | 共地参考 |
+| P13 | GPIO4 / IO4 / TCK | 第 2 脚 · CLK | PA14 | 调试时钟 |
+| P18 | GPIO7 / IO7 / TMS | 第 3 脚 · DIO | PA13 | 双向数据 |
+| P19 或 P20 | GND | 第 4 脚 · GND | GND | 共地参考 |
 
-对照下方三线接线图与实物连接图完成接线：
-
-![DshanPI USBToolBox 与 DshanMCU-F407 的 SWD 三线接线图](./images/swd-wiring.svg)
+接完后可对照下方实物图核对整体走线（最上方 `3.3V` 留空不接）：
 
 ![DshanPI USBToolBox 与 DshanMCU-F407 核心板 SWD 实物连接](./images/swd-usbtoolbox-wiring.jpg)
 
@@ -118,4 +119,4 @@ Info : [stm32f4x.cpu] Examination succeed
 
 ---
 
-[上一篇：认识实验套件与固件汇总](../p1-00-认识实验套件/README.md) · [下一课：OLED 双色屏显示](../p1-01-OLED双色屏显示/README.md) · [DShanMCU-F407 · FreeRTOS](../../README.md)
+[上一篇：DShanMCU-F407 · FreeRTOS](../../README.md) · [下一篇：认识实验套件与固件汇总](../p1-00-认识实验套件/README.md) · [直接开始第 1 课](../p1-01-OLED双色屏显示/README.md)

@@ -24,13 +24,13 @@ description: 了解 DShanMCU-F407 CMake 工程的目录分层结构、公共构�
 | `drivers/` | 存放 ST 官方 CMSIS 与 STM32F4xx HAL / LL 库源码 |
 | `cmake/` | 存放交叉编译器设置与共用的 CMake 构建规则 |
 | `openocd/` | 存放 USBToolBox、ST-Link、CMSIS-DAP 三种调试器的烧录配置 |
-| `scripts/` 与 `sdk/` | 存放 `f407` 命令行脚本以及隔离的工具链二进制程序 |
+| `scripts/` 与 `tools/` | 存放 `f407` 命令行脚本以及隔离的工具链二进制程序 |
 
 ## 编译流程
 
 工程把复杂的编译规则集中在 `cmake/arm-none-eabi-gcc.cmake` 和 `cmake/f407_app.cmake` 两份文件中，因此每个应用自己只需保留几行 `CMakeLists.txt`：
 
-1. `cmake/arm-none-eabi-gcc.cmake` 在工程配置最开始执行，用来指定目标平台为 ARM Cortex-M4 裸机环境，并将编译器、链接器与 `ninja` 全部绑定到 `sdk/` 目录；
+1. `cmake/arm-none-eabi-gcc.cmake` 在工程配置最开始执行，用来指定目标平台为 ARM Cortex-M4 裸机环境，并将编译器、链接器与 `ninja` 全部绑定到 `tools/` 目录；
 2. `cmake/f407_app.cmake` 自动把底层源码拆分为 4 个基础目标和 1 个最终可执行程序目标 `app`：
 
 | 构建目标 | 源码范围 | 作用 |

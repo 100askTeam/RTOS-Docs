@@ -15,8 +15,8 @@ const HERO_STATS = [
 ];
 
 const PREP_STEPS = [
-  {num: '01', label: '认识实验套件与固件', to: `${QS_BASE}/p1-00-认识实验套件/`},
-  {num: '02', label: 'SWD 调试烧录硬件连接', to: `${QS_BASE}/p1-00-SWD调试烧录硬件连接/`},
+  {num: '01', label: 'SWD 调试烧录硬件连接', to: `${QS_BASE}/p1-00-SWD调试烧录硬件连接/`},
+  {num: '02', label: '认识实验套件与固件', to: `${QS_BASE}/p1-00-认识实验套件/`},
   {num: '03', label: '准备 CMake 环境', to: `${CMAKE_BASE}/c01-workspace-setup/`},
   {num: '04', label: 'CubeMX 环境与开发板', to: `${BASE}/chapter3`},
 ];
@@ -113,8 +113,8 @@ export default function CourseHome() {
               课程路线
             </h2>
           </div>
-          <Link className={styles.sectionLink} to={`${QS_BASE}/p1-00-认识实验套件/`}>
-            从认识实验套件开始 →
+          <Link className={styles.sectionLink} to={`${QS_BASE}/p1-00-SWD调试烧录硬件连接/`}>
+            从 SWD 硬件连接开始 →
           </Link>
         </div>
 

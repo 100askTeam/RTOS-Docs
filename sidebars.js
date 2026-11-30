@@ -17,13 +17,13 @@ const sidebars = {
       items: [
         {
           type: 'doc',
-          id: 'DShanMCU-F407/quickstart/p1-00-认识实验套件/README',
-          label: '认识实验套件与固件汇总',
+          id: 'DShanMCU-F407/quickstart/p1-00-SWD调试烧录硬件连接/README',
+          label: 'SWD 调试烧录硬件连接',
         },
         {
           type: 'doc',
-          id: 'DShanMCU-F407/quickstart/p1-00-SWD调试烧录硬件连接/README',
-          label: 'SWD 调试烧录硬件连接',
+          id: 'DShanMCU-F407/quickstart/p1-00-认识实验套件/README',
+          label: '认识实验套件与固件汇总',
         },
         {
           type: 'category',

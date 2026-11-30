@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="386" viewBox="0 0 1120 386" role="img" aria-labelledby="title desc">
   <title id="title">内置隔离工具链运行方式</title>
-  <desc id="desc">通过 .venv\Scripts\f407.exe 自动定位工程根目录并调用 sdk 目录内随包自带的 Python、CMake、Ninja、Arm GCC 与 OpenOCD 工具链。</desc>
+  <desc id="desc">通过 .venv\Scripts\f407.exe 自动定位工程根目录并调用 tools 目录内随包自带的 Python、CMake、Ninja、Arm GCC 与 OpenOCD 工具链。</desc>
   <defs>
     <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#f5faff"/>
@@ -79,7 +79,7 @@
   <g clip-path="url(#clip-3)"><rect x="766" y="124" width="310" height="4" fill="#4f46e5"/></g>
   <rect x="786" y="144" width="96" height="24" rx="12" fill="#e0e7ff"/>
   <text x="834" y="160" text-anchor="middle" class="badge-i">03 调度工具</text>
-  <text x="892" y="161" class="card-title">调用 sdk/ 工具</text>
+  <text x="892" y="161" class="card-title">调用 tools/ 工具</text>
   <rect x="786" y="186" width="130" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
   <text x="851" y="212" text-anchor="middle" class="chip">Python 3.13</text>
   <rect x="926" y="186" width="130" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>

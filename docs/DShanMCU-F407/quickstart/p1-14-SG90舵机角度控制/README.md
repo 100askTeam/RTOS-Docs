@@ -3,6 +3,7 @@ title: 第 14 课：SG90 舵机角度控制
 ---
 
 import KitExplorer from '@site/src/components/KitExplorer';
+import ServoWiringGuide from '@site/src/components/ServoWiringGuide';
 
 # 第 14 课：SG90 舵机角度控制
 
@@ -24,11 +25,11 @@ import KitExplorer from '@site/src/components/KitExplorer';
 | **中针** | **红色** | `VCC_3V3` | `3.3V` | 仅限 9g 小舵机空载直接测试 |
 | **下针**（靠近 `J6~8` 字样） | **橙色 / 黄色** | `PWM` | `J6=PA5` / `J7=PA1` / `J8=PA2` | `TIM2_CH1~3` 50 Hz（20 ms 周期）控制信号 |
 
-实物接线参考如下（图中将 SG90 舵机接入 `J6 / 舵机1`：靠近「`舵机1`」字样一侧为**棕线 `GND`**，中间为**红线 `VCC`**，靠近「`J6`」字样一侧为**橙/黄线 `PWM`**，同时 `M3` 全彩 LED 插座保持拔除空置）：
+对照下方正立视角交互接线图完成插线（点击右上角可切换 **「单舵机直插（3.3V）」** 与 **「大舵机外接 5V 共地」** 两种接法）：
 
-![SG90 舵机接入底板 J6 排针实物接线图](./images/servo-wiring.jpg)
+<ServoWiringGuide />
 
-> 如需驱动大扭矩金属齿舵机或带载运行，建议由外部 `5V` 电源单独给舵机红黑线供电，并将外接电源负极与底板 `GND`（上针）共地，仅将橙/黄信号线接入底板下针 `PWM`。
+> 如需驱动大扭矩金属齿舵机、多路同时转动或带负载运行，请切换上方 **「大舵机外接 5V 共地」** 视图：由外部 `5V` 稳压电源单独给舵机红线与棕/黑线供电，将外接电源负极与底板 `GND`（上针）共地，仅将橙/黄信号线接入底板下针 `PWM`，**底板中针 `3.3V` 保持悬空不接**。
 
 ## 下载并烧录体验固件
 

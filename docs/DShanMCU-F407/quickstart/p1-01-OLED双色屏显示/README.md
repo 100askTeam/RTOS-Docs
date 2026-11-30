@@ -73,4 +73,4 @@ display: ssd1306@3c 128x64 dashboard active (5 Hz)
 
 ---
 
-[上一篇：SWD 调试烧录硬件连接](../p1-00-SWD调试烧录硬件连接/README.md) · [下一课：RGB 全彩 LED 调色](../p1-02-RGB全彩LED调色/README.md) · [课程首页](../../README.md)
+[上一篇：认识实验套件与固件汇总](../p1-00-认识实验套件/README.md) · [下一课：RGB 全彩 LED 调色](../p1-02-RGB全彩LED调色/README.md) · [课程首页](../../README.md)

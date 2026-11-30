@@ -68,4 +68,4 @@ M1（0.96 寸 OLED）与底板所有其他外设均无引脚冲突：第 1 课�
 
 ---
 
-[上一篇：DShanMCU-F407 · FreeRTOS](../../README.md) · [下一篇：SWD 调试烧录硬件连接](../p1-00-SWD调试烧录硬件连接/README.md) · [直接开始第 1 课](../p1-01-OLED双色屏显示/README.md)
+[上一篇：SWD 调试烧录硬件连接](../p1-00-SWD调试烧录硬件连接/README.md) · [下一课：OLED 双色屏显示](../p1-01-OLED双色屏显示/README.md) · [课程首页](../../README.md)
